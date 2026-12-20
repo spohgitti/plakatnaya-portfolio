@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио spohgitti и Плакатная — браузерный редактор изображений и надписей для плакатов.">
+  <meta name="theme-color" content="#121110">
+  <title>spohgitti — Плакатная</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="site-wrap site-bar">
+      <a class="wordmark" href="#top" aria-label="spohgitti, на главную">spohgitti<span>.</span></a>
+      <nav class="site-nav" aria-label="Разделы портфолио">
+        <a href="#instrument">Инструмент</a>
+        <a href="#about">Обо мне</a>
+        <a href="#experience">Опыт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="site-wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hand hero-note">записки из мастерской</p>
+        <h1 id="hero-title">Дизайнер<br><span class="hero-accent"><span class="stretch">вайб</span>-кодит</span></h1>
+        <p class="hero-intro">Я spohgitti. Собираю плакаты, пробую разные стили и делаю свои инструменты для дизайна.</p>
+        <div class="hero-actions">
+          <a class="site-cta" href="#instrument">Открыть Плакатную</a>
+          <span class="hero-arrow pencil pencil-arrow" aria-hidden="true"></span>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <div class="card-field" aria-hidden="true"></div>
+        <span class="pencil pencil-star hero-star" aria-hidden="true"></span>
+        <img class="mascot" src="assets/mascot.png" alt="Персонаж по авторскому рисунку spohgitti, в движении и с карандашом" fetchpriority="high">
+        <figcaption class="hand card-caption">автопортрет в движении</figcaption>
+      </figure>
+    </section>
+
+    <section class="site-wrap tool-section" id="instrument" aria-labelledby="tool-title">
+      <div class="section-intro">
+        <div class="tool-heading">
+          <p class="hand section-note">мой инструмент</p>
+          <h2 id="tool-title">Плакатная<span>.</span></h2>
+        </div>
+        <p>Загрузи фото, выбери, что оставить в кадре, и наслаивай эффекты. Надпись из Figma можно добавить отдельным SVG. Готовые слои скачиваются для дальнейшей работы.</p>
+      </div>
+
+      <div class="editor-shell">
+        <div class="editor-bar">
+          <div class="editor-name"><img src="assets/mark.svg" alt="" width="28" height="28">Редактор</div>
+          <div class="editor-actions">
+            <button type="button" class="button quiet" id="demo-button" data-icon="sparkles">Пример</button>
+            <button type="button" class="button primary" id="top-export" data-icon="download">Экспорт</button>
+          </div>
+        </div>
+        <div class="workspace" data-editor-pane="edit">
+    <aside class="inspector" id="inspector" aria-label="Настройки слоёв">
+      <div class="section-tabs" role="tablist" aria-label="Редактируемый слой">
+        <button id="photo-tab" role="tab" aria-selected="true" aria-controls="photo-panel" data-tab="photo" data-icon="picture">Изображение</button>
+        <button id="text-tab" role="tab" aria-selected="false" aria-controls="text-panel" data-tab="text" data-icon="type">Текст</button>
+      </div>
+      <section id="photo-panel" role="tabpanel" aria-labelledby="photo-tab">
+        <div class="inspector-section source-section">
+          <h2>Исходник</h2>
+          <label class="file-card" data-drop="photo">
+            <input type="file" id="photo-file" accept=".png,.heic,.heif,.jpeg,.jpg,image/png,image/jpeg,image/heic,image/heif">
+            <span class="file-thumb" id="photo-thumb" data-icon="picture"></span>
+            <span class="file-info"><strong id="photo-name">Загрузить фото</strong><small id="photo-meta">PNG, HEIC, JPEG, JPG</small></span>
+            <span class="file-action" data-icon="upload"></span>
+          </label>
+        </div>
+        <div class="inspector-section">
+          <h2>Кадрирование</h2>
+          <button class="button outline full" id="move-photo" type="button" data-icon="move" aria-pressed="false" title="Перетащите фото на холсте или используйте стрелки" disabled>Перемещать фото</button>
+          <label class="slider"><span>Масштаб фото</span><output id="photo-scale-value" for="photo-scale">100%</output><input id="photo-scale" type="range" min="100" max="400" value="100" aria-label="Масштаб фото" disabled></label>
+          <button class="button quiet reset" id="reset-photo-crop" type="button" data-icon="undo" disabled>Сбросить кадрирование</button>
+        </div>
+        <div class="inspector-section">
+          <h2>Объект</h2>
+          <button class="button outline full" id="segment" data-icon="scissors">Вырезать объект</button>
+          <p class="hint" id="mask-hint" hidden></p>
+          <div id="mask-tools" hidden>
+            <div class="segmented brush-mode" aria-label="Кисть маски">
+              <button data-brush="add" data-icon="plus">Вернуть</button><button data-brush="erase" data-icon="minus">Убрать</button>
+            </div>
+            <div id="brush-control"></div>
+            <button class="button quiet reset" id="reset-mask" data-icon="undo">Очистить маску</button>
+          </div>
+        </div>
+        <div class="inspector-section">
+          <h2>Цвет и контраст</h2>
+          <div id="color-controls"></div>
+        </div>
+        <div class="inspector-section effects-section">
+          <h2>Эффекты</h2>
+          <div id="effects"></div>
+        </div>
+      </section>
+      <section id="text-panel" role="tabpanel" aria-labelledby="text-tab" hidden>
+        <div class="inspector-section source-section">
+          <h2>Надпись из Figma</h2>
+          <label class="file-card" data-drop="text">
+            <input type="file" id="text-file" accept=".svg,image/svg+xml">
+            <span class="file-thumb text-thumb" id="text-thumb" data-icon="type"></span>
+            <span class="file-info"><strong id="text-name">Загрузить SVG</strong><small id="text-meta">Контуры надписи</small></span>
+            <span class="file-action" data-icon="upload"></span>
+          </label>
+        </div>
+        <div class="inspector-section">
+          <h2>Положение</h2>
+          <div id="transform-controls"></div>
+        </div>
+        <div class="inspector-section">
+          <h2>Деформация</h2>
+          <button class="button outline full" id="grid-toggle" data-icon="mesh" aria-pressed="false">Показать сетку</button>
+          <div id="grid-controls"></div>
+          <button class="button quiet reset" id="reset-grid" data-icon="undo">Сбросить сетку</button>
+        </div>
+        <div class="inspector-section">
+          <h2>Оформление</h2>
+          <div id="text-controls"></div>
+        </div>
+      </section>
+    </aside>
+
+    <div class="editor-preview">
+    <section class="canvas-area" aria-label="Просмотр плаката">
+      <header class="canvas-head">
+        <div><h3>Холст</h3><p id="canvas-size">736 × 736 px</p></div>
+        <div class="segmented view-mode" aria-label="Режим просмотра">
+          <button data-view="composition" aria-pressed="true">Композиция</button><button data-view="original" aria-pressed="false">Оригинал</button>
+        </div>
+      </header>
+      <div class="stage" id="stage">
+        <div class="stage-inner" id="stage-inner">
+          <div class="artboard boot" id="artboard">
+            <canvas id="photo-canvas" aria-label="Обработанное изображение"></canvas>
+            <canvas id="text-canvas" aria-label="Обработанная надпись"></canvas>
+            <canvas id="interaction-canvas" aria-label="Редактирование на холсте" tabindex="0"></canvas>
+          </div>
+        </div>
+        <div class="zoom-bar" aria-label="Масштаб просмотра">
+          <button class="icon-button" id="zoom-out" title="Уменьшить" aria-label="Уменьшить" data-icon="minus"></button>
+          <button id="zoom-label" class="zoom-label" title="Уместить холст">По размеру</button>
+          <button class="icon-button" id="zoom-in" title="Увеличить" aria-label="Увеличить" data-icon="plus"></button>
+          <span class="zoom-divider"></span>
+          <button class="icon-button" id="zoom-fit" title="Уместить холст" aria-label="Уместить холст" data-icon="fit"></button>
+        </div>
+      </div>
+      <div class="canvas-foot"><span data-icon="layers" id="canvas-status">Композиция слоёв</span><span id="canvas-foot-size">736 × 736 px</span></div>
+    </section>
+
+    <div class="editor-switch segmented" role="group" aria-label="Панели редактора">
+      <button type="button" data-editor-tab="edit" aria-controls="inspector" aria-pressed="true">Правки</button>
+      <button type="button" data-editor-tab="canvas" aria-controls="output-panel" aria-pressed="false">Холст</button>
+      <button type="button" data-editor-tab="export" aria-controls="output-panel" aria-pressed="false">Экспорт</button>
+    </div>
+    </div>
+    <aside class="output" id="output-panel" aria-label="Слои, размер холста и экспорт">
+      <section class="output-section">
+        <h2 data-icon="layers">Слои</h2>
+        <div class="layer-row" data-layer-row="text">
+          <button class="layer-select" type="button" data-tab="text"><span class="layer-thumb text-thumb" id="text-layer-thumb" data-icon="type"></span><span><strong>Текст</strong><small id="text-layer-meta">Векторная надпись</small></span></button>
+          <button class="icon-button eye" data-visibility="text" title="Скрыть текст" aria-label="Скрыть текст" aria-pressed="true" data-icon="eye"></button>
+        </div>
+        <div class="layer-row active" data-layer-row="photo">
+          <button class="layer-select" type="button" data-tab="photo"><span class="layer-thumb" id="photo-layer-thumb" data-icon="picture"></span><span><strong>Изображение</strong><small id="photo-layer-meta" title="Исходные размеры фото">Фото</small></span></button>
+          <button class="icon-button eye" data-visibility="photo" title="Скрыть изображение" aria-label="Скрыть изображение" aria-pressed="true" data-icon="eye"></button>
+        </div>
+      </section>
+      <section class="output-section canvas-settings" aria-labelledby="canvas-settings-title">
+        <h2 id="canvas-settings-title" data-icon="fit">Размер холста</h2>
+        <div class="dimensions">
+          <label><span>Ширина, px</span><input id="canvas-width" type="number" min="1" max="12000" step="1" value="736" aria-label="Ширина холста, пиксели"></label>
+          <span class="multiply" aria-hidden="true">×</span>
+          <label><span>Высота, px</span><input id="canvas-height" type="number" min="1" max="12000" step="1" value="736" aria-label="Высота холста, пиксели"></label>
+        </div>
+        <button class="button quiet reset" id="match-photo-size" type="button" data-icon="undo" disabled>По размеру фото</button>
+      </section>
+      <section class="output-section export-section" id="export-section" aria-labelledby="export-title">
+        <h2 id="export-title" data-icon="export">Экспорт слоя</h2>
+        <div class="export-field"><label for="export-layer">Слой</label><select id="export-layer"><option value="photo">Изображение</option><option value="text">Текст</option></select></div>
+        <div class="export-field">
+          <p class="field-label">Формат</p>
+          <div class="segmented format-options" aria-label="Формат экспорта"><button data-format="png" aria-pressed="true">PNG</button><button data-format="jpg" aria-pressed="false">JPG</button><button data-format="svg" aria-pressed="false">SVG</button></div>
+        </div>
+        <div id="jpg-controls" hidden></div>
+        <div class="export-field"><label for="crop-mode">Границы</label><select id="crop-mode"><option value="canvas">По размеру холста</option><option value="trim">По границам слоя</option></select></div>
+        <div class="export-field"><label for="size-mode">Размер</label><select id="size-mode"><option value="screen">Экран · px</option><option value="print">Печать · мм</option></select></div>
+        <div id="print-controls" hidden>
+          <div class="export-field"><label for="paper-size">Лист</label><select id="paper-size"><option>A4</option><option>A3</option><option>A2</option><option>A1</option></select></div>
+          <div class="export-field"><label for="orientation">Ориентация</label><select id="orientation"><option value="portrait">Книжная</option><option value="landscape">Альбомная</option></select></div>
+          <div class="export-field"><label for="ppi">Разрешение, ppi</label><input type="number" id="ppi" min="36" max="600" value="300"></div>
+          <p class="hint" id="photo-ppi"></p>
+        </div>
+        <p class="hint export-hint" id="export-hint"></p>
+        <button class="button primary full download" id="download" data-icon="download">Скачать PNG</button>
+        <button class="button outline full download" id="download-effects" data-icon="layers" hidden>Скачать фактуру PNG</button>
+        <p class="export-message" id="export-message" aria-live="polite"></p>
+      </section>
+    </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-wrap about-section" id="about" aria-labelledby="about-title">
+      <figure class="sketch-card">
+        <img src="assets/self-portrait.jpg" alt="Авторский рисунок spohgitti: автопортрет в прыжке с поднятыми руками" loading="lazy">
+        <span class="pencil pencil-star sketch-star" aria-hidden="true"></span>
+        <figcaption class="hand">это я, если нарисовать</figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="hand section-note">немного личного</p>
+        <h2 id="about-title">Обо мне<span>.</span></h2>
+        <p>Я начинающий дизайнер. Люблю пробовать разные стили и смотреть, что получится, если соединить несколько эффектов в одной работе. Так появилась «Плакатная» — место, где можно быстро перебрать варианты и собрать собственную визуальную идею.</p>
+        <p>В свободное время занимаюсь спортом, рисую и делаю вещи руками.</p>
+      </div>
+    </section>
+
+    <section class="site-wrap experience-section" id="experience" aria-labelledby="experience-title">
+      <div>
+        <p class="hand section-note">чем я работаю</p>
+        <h2 id="experience-title">Опыт<span>.</span></h2>
+      </div>
+      <ul class="software" aria-label="Программы, в которых я работаю">
+        <li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li>
+      </ul>
+      <div class="ai-note">
+        <span class="pencil pencil-star" aria-hidden="true"></span>
+        <p>Этот учебный проект я сделала вместе с ИИ. Я задала идею и визуальное направление, а ИИ помог разработать интерфейс редактора.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <a class="wordmark" href="#top">spohgitti<span>.</span></a>
+      <div class="footer-notes">
+        <p>Учебный проект · Интерфейс разработан ИИ</p>
+      </div>
+      <a href="https://github.com/spohgitti" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="editor.js" type="module"></script>
+</body>
+</html>
